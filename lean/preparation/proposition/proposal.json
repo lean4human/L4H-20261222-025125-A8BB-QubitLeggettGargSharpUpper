@@ -1,0 +1,78 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for a qubit α ≤ 1/2 [19].",
+      "id": "qubitLeggettGargSharpUpper",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ E : tt_Experiment, tt_Valid E → tt_LGI E ≤ 3/2) ∧\n  (∃ E : tt_Experiment, tt_Valid E ∧ tt_LGI E = 3/2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-032e0d48407313d0ffee10c6c15a5f3867553d8a",
+  "reading": {
+    "en": {
+      "contribution": "Independent Lean proof using Cauchy–Schwarz and a quadratic scalar inequality.",
+      "credit": "The source recalls the qubit upper bound from Nath and collaborators. The independent geometric proof applies to the full physical Bloch model and provides a projective attaining example.",
+      "motivation": "The paper states the allowable range of the LGI violation parameter and compares it with the NSIT violation parameter.",
+      "statement": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half.",
+      "title": "Sharp Leggett-Garg correlation upper bound for the qubit model"
+    },
+    "zh": {
+      "contribution": "独立 Lean 证明以 Cauchy–Schwarz 不等式和二次标量估计完成。",
+      "credit": "保留源论文及其所引用先前工作的归属。",
+      "motivation": "对固定测量协议的概率与熵结论进行严格核验。",
+      "statement": "对满足原文单量子比特状态、前两次投影测量、正旋转及有偏二元末次效应的任意有效模型，相关和 C12+C23−C13 至多为二分之三。存在有效模型取等，因此违背参数最大为二分之一。",
+      "title": "单量子比特 Leggett–Garg 相关上界的尖锐性"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-025125-A8BB-QubitLeggettGargSharpUpper",
+  "review_scope": {
+    "boundary_cases": "All valid biases and measurement strengths, including projective and degenerate final effects.",
+    "correspondence": {
+      "conclusion": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half.",
+      "correspondence": "The correlation sum is exactly the source expression and alpha is its value minus one. The proof upper bound does not need marginal consistency, hence covers the source assumptions as well.",
+      "definitions": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+      "hypotheses": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+      "reviewer": "site-review-1TyK7dN8LyTbPuU-5utyxYe6VN5W-KxtRcseRtX7CDw",
+      "scope": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
+      "source_statement": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half."
+    },
+    "dependencies": "Finite probability sums, the real logarithm and square root, and for the qubit targets real Bloch rotations.",
+    "domains": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+    "nonvacuity": "Two equal sixty-degree rotations and a maximally mixed state attain three halves and satisfy the pairwise NSIT conditions.",
+    "preparer": "site-publication-032e0d48407313d0ffee10c6c15a5f3867553d8a",
+    "reviewer": "site-review-1TyK7dN8LyTbPuU-5utyxYe6VN5W-KxtRcseRtX7CDw",
+    "source_sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
+    "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pingal Pratyush Nath",
+      "Debashis Saha",
+      "Dipankar Home",
+      "Urbasi Sinha"
+    ],
+    "locator": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
+    "path": "README.md",
+    "prior_credit": "The source recalls the qubit upper bound from Nath and collaborators. The independent geometric proof applies to the full physical Bloch model and provides a projective attaining example.",
+    "revision": "032e0d48407313d0ffee10c6c15a5f3867553d8a",
+    "sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e"
+  },
+  "source_digest": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
+  "sources": {
+    "README.md": {
+      "sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\n\nabbrev tt_V3 := Fin 3 → ℝ\nabbrev tt_R3 := Matrix (Fin 3) (Fin 3) ℝ\n\nnoncomputable def tt_normSq (v : tt_V3) : ℝ := v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2\n\nnoncomputable def tt_dot3 (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1 + v 2*w 2\n\nnoncomputable def tt_transverseDot (v w : tt_V3) : ℝ := v 0*w 0 + v 1*w 1\n\nstructure tt_Experiment where\n  n : tt_V3\n  R : tt_R3\n  w : tt_V3\n  a : ℝ\n  b : ℝ\n\nnoncomputable def tt_Valid (E : tt_Experiment) : Prop :=\n  tt_normSq E.n ≤ 1 ∧ E.R.transpose * E.R = 1 ∧ E.R.det = 1 ∧\n  tt_normSq E.w = 1 ∧ 0 ≤ E.b ∧ |E.a| + E.b ≤ 1\n\nnoncomputable def tt_u (E : tt_Experiment) : tt_V3 := fun i => E.R i 2\n\nnoncomputable def tt_t (E : tt_Experiment) : tt_V3 := fun i => E.R i 0 * E.n 0 + E.R i 1 * E.n 1\n\nnoncomputable def tt_r (E : tt_Experiment) : tt_V3 := fun i => tt_t E i + E.n 2 * tt_u E i\n\nnoncomputable def tt_sign (s : Bool) : ℝ := if s then 1 else -1\n\nnoncomputable def tt_p1 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.n 2)/2\n\nnoncomputable def tt_p2 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * tt_r E 2)/2\n\nnoncomputable def tt_p3 (E : tt_Experiment) (s : Bool) : ℝ := (1 + tt_sign s * E.a + tt_sign s * E.b * tt_dot3 E.w (tt_r E))/2\n\nnoncomputable def tt_transition12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := (1 + tt_sign s₁*tt_sign s₂*tt_u E 2)/2\n\nnoncomputable def tt_transition23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := (1 + tt_sign s₃*E.a + tt_sign s₂*tt_sign s₃*E.b*E.w 2)/2\n\nnoncomputable def tt_p12 (E : tt_Experiment) (s₁ s₂ : Bool) : ℝ := tt_p1 E s₁ * tt_transition12 E s₁ s₂\n\nnoncomputable def tt_p23 (E : tt_Experiment) (s₂ s₃ : Bool) : ℝ := tt_p2 E s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p123 (E : tt_Experiment) (s₁ s₂ s₃ : Bool) : ℝ := tt_p12 E s₁ s₂ * tt_transition23 E s₂ s₃\n\nnoncomputable def tt_p13 (E : tt_Experiment) (s₁ s₃ : Bool) : ℝ :=\n  tt_p1 E s₁ * (1 + tt_sign s₃ * E.a + tt_sign s₁ * tt_sign s₃ * E.b * tt_dot3 E.w (tt_u E))/2\n\nnoncomputable def tt_corr (p : Bool → Bool → ℝ) : ℝ :=\n  ∑ a : Bool, ∑ b : Bool, tt_sign a*tt_sign b*p a b\n\nnoncomputable def tt_LGI (E : tt_Experiment) : ℝ :=\n  tt_corr (tt_p12 E) + tt_corr (tt_p23 E) - tt_corr (tt_p13 E)\n\ndef wishpool_target_prop : Prop :=\n  (∀ E : tt_Experiment, tt_Valid E → tt_LGI E ≤ 3/2) ∧\n  (∃ E : tt_Experiment, tt_Valid E ∧ tt_LGI E = 3/2)\n",
+    "state": "preparing",
+    "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484"
+  },
+  "target_id": "proposition"
+}

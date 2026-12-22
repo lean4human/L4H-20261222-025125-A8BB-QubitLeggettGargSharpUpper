@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At aligned axes the distance vanishes and the value is one. Distance one permits equality.",
+      "clause": "qubitLeggettGargSharpUpper",
+      "conclusion": "If x is the first rotated axis dotted with the vertical, the last two terms together are bounded by the distance between these unit axes by the bias and strength constraint. Adding x gives at most three halves by completing the square in that distance.",
+      "definitions": "The pair correlations sum signs times the corresponding two-act probabilities. The last axis incorporates the second rotation.",
+      "dependencies": "The bound uses Cauchy Schwarz on both the state and the effect axis. The known example alone would not supply the universal assertion.",
+      "hypotheses": "The initial vector is in the closed ball. A proper rotation and the bias plus strength constraint allow a general binary final effect without pair NSIT.",
+      "nonvacuity": "A mixed state with two equal rotations by a third of pi and final projective measurement has adjacent correlations one half and outer correlation minus one half.",
+      "quantifiers": "There is a universal correlation bound on valid experiments and an existential attainment clause.",
+      "scope_and_credit": "Equation 19 credits the bound to Nath and collaborators. Their page two states the bound. Their Theorem 1 uses additional hypotheses, correctly distinguished in the locator. Both texts preserve generality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38b0f4ca92b1a754c73de13ad74850bca2fe9e78ed4d6751fe3c55c8b293020d",
+  "repository": "lean4human/L4H-20261222-025125-A8BB-QubitLeggettGargSharpUpper",
+  "reviewer_operation": "site-review-1TyK7dN8LyTbPuU-5utyxYe6VN5W-KxtRcseRtX7CDw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "There is a universal correlation bound on valid experiments and an existential attainment clause. The pair correlations sum signs times the corresponding two-act probabilities. The last axis incorporates the second rotation. The initial vector is in the closed ball. A proper rotation and the bias plus strength constraint allow a general binary final effect without pair NSIT. If x is the first rotated axis dotted with the vertical, the last two terms together are bounded by the distance between these unit axes by the bias and strength constraint. Adding x gives at most three halves by completing the square in that distance.",
+  "source_digest": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
+  "target_id": "proposition"
+}
