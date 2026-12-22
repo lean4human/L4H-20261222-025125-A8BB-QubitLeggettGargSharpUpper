@@ -9,5 +9,36 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-025125-A8BB-QubitLeggettGargSharpUpper",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484",
+      "source": {
+        "revision": "032e0d48407313d0ffee10c6c15a5f3867553d8a",
+        "path": "README.md",
+        "sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
+        "authors": [
+          "Pingal Pratyush Nath",
+          "Debashis Saha",
+          "Dipankar Home",
+          "Urbasi Sinha"
+        ],
+        "locator": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
+        "prior_credit": "The source recalls the qubit upper bound from Nath and collaborators. The independent geometric proof applies to the full physical Bloch model and provides a projective attaining example."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half.",
+          "title": "Sharp Leggett-Garg correlation upper bound for the qubit model",
+          "value": "The paper states the allowable range of the LGI violation parameter and compares it with the NSIT violation parameter."
+        },
+        "zh": {
+          "statement": "对满足原文单量子比特状态、前两次投影测量、正旋转及有偏二元末次效应的任意有效模型，相关和 C12+C23−C13 至多为二分之三。存在有效模型取等，因此违背参数最大为二分之一。",
+          "title": "单量子比特 Leggett–Garg 相关上界的尖锐性",
+          "value": "逐项核验原文中随机性下界及取等条件。"
+        }
+      }
+    }
+  }
 }
