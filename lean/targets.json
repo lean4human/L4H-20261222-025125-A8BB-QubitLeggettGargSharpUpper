@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484",
-      "source": {
-        "revision": "032e0d48407313d0ffee10c6c15a5f3867553d8a",
-        "path": "README.md",
-        "sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
-        "authors": [
-          "Pingal Pratyush Nath",
-          "Debashis Saha",
-          "Dipankar Home",
-          "Urbasi Sinha"
-        ],
-        "locator": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
-        "prior_credit": "The source recalls the qubit upper bound from Nath and collaborators. The independent geometric proof applies to the full physical Bloch model and provides a projective attaining example."
-      },
       "reading": {
         "en": {
           "statement": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half.",
@@ -38,7 +23,46 @@
           "title": "单量子比特 Leggett–Garg 相关上界的尖锐性",
           "value": "逐项核验原文中随机性下界及取等条件。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "All valid biases and measurement strengths, including projective and degenerate final effects.",
+        "correspondence": {
+          "conclusion": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half.",
+          "correspondence": "The correlation sum is exactly the source expression and alpha is its value minus one. The proof upper bound does not need marginal consistency, hence covers the source assumptions as well.",
+          "definitions": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+          "hypotheses": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+          "reviewer": "site-review-1TyK7dN8LyTbPuU-5utyxYe6VN5W-KxtRcseRtX7CDw",
+          "scope": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
+          "source_statement": "For every valid sequential qubit model under the stated state, projective first two measurements, proper rotations and biased binary final effect, the correlation sum C12+C23−C13 is at most three halves. A valid model attains three halves, equivalently the violation parameter has maximum one half."
+        },
+        "dependencies": "Finite probability sums, the real logarithm and square root, and for the qubit targets real Bloch rotations.",
+        "domains": "The real Bloch state has norm at most one. Evolution is modeled by a proper rotation. The last effect has a unit axis, nonnegative strength and absolute bias plus strength at most one. Pair probabilities use the separate measurement protocols.",
+        "evidence": {
+          "audit_sha256": "6a5274d96b3d478c534f91d5ff0f398d78f2075121d24e4c6be8d73884d1d651",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38b0f4ca92b1a754c73de13ad74850bca2fe9e78ed4d6751fe3c55c8b293020d"
+        },
+        "nonvacuity": "Two equal sixty-degree rotations and a maximally mixed state attain three halves and satisfy the pairwise NSIT conditions.",
+        "preparer": "site-publication-032e0d48407313d0ffee10c6c15a5f3867553d8a",
+        "reviewer": "site-review-1TyK7dN8LyTbPuU-5utyxYe6VN5W-KxtRcseRtX7CDw",
+        "source_sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e",
+        "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484"
+      },
+      "source": {
+        "authors": [
+          "Pingal Pratyush Nath",
+          "Debashis Saha",
+          "Dipankar Home",
+          "Urbasi Sinha"
+        ],
+        "locator": "Page 6, Section IV.B, Equation (19) and the qubit upper bound",
+        "path": "README.md",
+        "prior_credit": "The source recalls the qubit upper bound from Nath and collaborators. The independent geometric proof applies to the full physical Bloch model and provides a projective attaining example.",
+        "revision": "032e0d48407313d0ffee10c6c15a5f3867553d8a",
+        "sha256": "5b0da845ed2815c1ec15b5f4a4e80d2957556f73b799a89a9a58e097cc79119e"
+      },
+      "state": "ready",
+      "target_digest": "4b2aa0bc65a70999e64dae7593d5ddd6cce7c65384de6daeee670b7c7347e484"
     }
   }
 }
